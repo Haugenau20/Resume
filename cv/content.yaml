@@ -34,8 +34,9 @@ experience:
           # use `text`. Note this file is public on GitHub either way.
           - Build and run a locked-down sandbox where several teams use OpenCode on the internal LLM.
           - Building an automated merge request review service, now reviewing daily across several projects.
-          - Built a queue that runs agents unattended, one sandbox per task, with human review before merge.
+          - Built a proof of concept that runs queued agents unattended, one sandbox each, with human review.
           - Maintain Ansible roles, OS setup and a shared signing service used across teams.
+          - Teach colleagues to work with AI, including picking the right model for the task and its cost.
       - title: Automation Tester
         years: May 2025 – Apr 2026
         bullets:
@@ -76,9 +77,19 @@ projects:
     text: A Raspberry Pi running DNS, monitoring, OpenBao secrets and private apps over Tailscale, managed as code with Ansible and Compose, with encrypted backups, restore tests and runbooks.
   - name: Muninn
     link: https://muninn.quest
-    text: A tabletop RPG campaign journal; AI pulls NPCs and quests from notes.
+    text: A tabletop RPG campaign journal; AI pulls NPCs and quests from notes. Built on Firebase (Auth, Firestore, Cloud Functions).
 
 education:
+  - title: Foundations of Applied AI
+    school: Combient
+    years: "2026"
+    details:
+      - "Machine learning on Databricks: feature engineering, and training and comparing forecasting models in MLflow."
+  - title: Rotary Youth Leadership Awards (RYLA)
+    school: Rotary Denmark
+    years: "2026"
+    details:
+      - Three-day leadership seminar for young people.
   - title: B.Eng. Electronics
     school: University of Southern Denmark
     years: 2020–2024
@@ -100,8 +111,10 @@ skills:
     items: [Gatus, Uptime Kuma, Beszel]
   - group: AI tooling
     items: [OpenCode, LLM agents, sandboxed agent environments]
+  - group: Data & ML
+    items: [Databricks, MLflow, scikit-learn, pandas]
   - group: Programming
-    items: [Python, TypeScript, C/C++, PowerShell]
+    items: [Python, Go, TypeScript, C/C++, PowerShell]
   - group: Testing
     items: [pytest, GoogleTest, Robot Framework]
   - group: Embedded
@@ -112,4 +125,5 @@ skills:
 languages:
   - { name: English, level: Fluent }
   - { name: Danish, level: Native }
+  - { name: Swedish, level: Reading }
   - { name: German, level: Beginner }

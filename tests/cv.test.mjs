@@ -229,7 +229,7 @@ test('front matter parses with CRLF and BOM', () => {
 
 test('findLatestApplication prefers sent over mtime', () => {
   const config = makeConfig();
-  const a = writeApp(config, 'A/Role', '---\nsent: 2026-12-01\n---\nA');
+  const a = writeApp(config, 'A/Role', '---\nsent: 2099-01-01\n---\nA');
   fs.utimesSync(path.join(a, 'summary.md'), old, old);
   writeApp(config, 'B/Role', '---\ncompany: B\n---\nB');
   assert.equal(findLatestApplication(config.applicationsDir), a);
