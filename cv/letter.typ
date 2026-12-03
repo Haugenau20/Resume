@@ -31,6 +31,14 @@
 // neat-cv sets the first name light and the last name medium; keep the whole name one
 // weight. Only the last name is medium, so this touches nothing else.
 #show text.where(weight: "medium"): set text(weight: "light")
+// neat-cv sets the headline in light grey (luma 200), which nearly vanishes on white;
+// use the accent colour, as the CV does.
+#show text.where(fill: luma(200)): set text(fill: rgb("#A0600A"))
+// neat-cv sets the contact details and recipient at 0.8em, which looks cramped beside
+// the photo; scale them back to body size. The contact details are the letter's only
+// table, and the recipient is ours (below).
+#let header-scale = 1.25em
+#show table: set text(size: header-scale)
 #show: letter.with(
   author: (
     firstname: names.slice(0, -1).join(" "),
@@ -42,7 +50,7 @@
     position: (c.headline,),
   ),
   profile-picture: image(photo),
-  recipient: [#block[Hiring team #if company != "" [\ #company]] <recipient>],
+  recipient: [#block[#set text(size: header-scale); Hiring team #if company != "" [\ #company]] <recipient>],
   date: if date == none { auto } else { date },
   accent-color: rgb("#A0600A"),
   header-text-color: ink,
@@ -53,8 +61,6 @@
 
 // The template's light body weight is too thin on paper with Source Sans 3.
 #set text(weight: "regular")
-
-#if role != "" [*Application: #role* <subject>]
 
 // A letter is written line by line: a single newline is a line break (the sign-off
 // stays on two lines), and a blank line still starts a new paragraph.
