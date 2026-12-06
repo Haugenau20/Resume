@@ -82,6 +82,9 @@ export function compareFacts(site, cv, omit = []) {
   return problems;
 }
 
-export function loadContent(repo) {
-  return YAML.parse(fs.readFileSync(path.join(repo, 'cv/content.yaml'), 'utf8'));
+// The content file for a language: cv/content.yaml for English, cv/content.<lang>.yaml otherwise.
+export const contentFile = lang => (lang === 'en' ? 'cv/content.yaml' : `cv/content.${lang}.yaml`);
+
+export function loadContent(repo, lang = 'en') {
+  return YAML.parse(fs.readFileSync(path.join(repo, contentFile(lang)), 'utf8'));
 }

@@ -36,7 +36,7 @@ experience:
           - Building an automated merge request review service, now reviewing daily across several projects.
           - Built a proof of concept that runs queued agents unattended, one sandbox each, with human review.
           - Maintain Ansible roles, OS setup and a shared signing service used across teams.
-          - Teach colleagues to work with AI, including picking the right model for the task and its cost.
+          - "Teach colleagues to work with AI agents: plan, implement, review, and run them safely."
       - title: Automation Tester
         years: May 2025 – Apr 2026
         bullets:

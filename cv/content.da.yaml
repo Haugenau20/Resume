@@ -1,0 +1,128 @@
+# Dansk udgave af content.yaml. Samme struktur; npm test kontrollerer ikke
+# denne fil mod hjemmesiden, men tjekker at datoerne svarer til content.yaml.
+# Titler skal derfor holdes ajour manuelt.
+# `language`, `labels` og `language_format` bruges af cv.typ til at angive sprog,
+# overskrifter og rækkefølgen i sproglinjen (standardsprog: engelsk).
+status: final
+language: da
+labels:
+  summary: Profil
+  experience: Erhvervserfaring
+  projects: Udvalgte projekter
+  education: Uddannelse
+  skills: Kompetencer
+  languages: Sprog
+
+name: Søren K. Haug
+headline: Platform Engineer
+location: Danmark
+
+contact:
+  email: contact@soren.haug.dk
+  linkedin: https://www.linkedin.com/in/sorenhaug/
+  github: https://github.com/Haugenau20
+  site: https://soren.haug.dk/
+
+omit_from_cv: []
+
+experience:
+  - org: SAAB Danmark A/S
+    years: maj 2025 – nu
+    positions:
+      - title: Platform Engineer
+        years: maj 2026 – nu
+        bullets:
+          - Udvikler og driver et isoleret miljø, hvor flere teams bruger OpenCode med den interne sprogmodel.
+          - Udvikler en tjeneste til automatisk kodereview af merge requests, som bruges dagligt i flere projekter.
+          - Har udviklet et proof of concept til automatisk afvikling af agentopgaver i individuelle, isolerede miljøer med efterfølgende manuel godkendelse.
+          - Vedligeholder Ansible-roller, OS-konfiguration og en fælles signeringstjeneste på tværs af teams.
+          - Vejleder kolleger i arbejdet med AI-agenter, fra planlægning til review og sikker brug.
+      - title: Automation Tester
+        years: maj 2025 – apr. 2026
+        bullets:
+          - Lagde grundlaget for et testframework i pytest med CI/CD, som teamet siden har videreudviklet.
+          - Automatiserede API-test af det taktiske kommunikationssystem TactiCall via audit-systemer og MQTT.
+          - Udarbejdede testplaner og Doxygen-dokumentation til EAL-certificering med løbende kode- og dokumentreview.
+
+  - org: London, UK
+    heading: Karrierepause · London, Storbritannien
+    years: aug. 2024 – apr. 2025
+    positions:
+      - title: Karrierepause
+        bullets:
+          - Boede i London, hvor jeg sideløbende med min jobsøgning arbejdede på egne softwareprojekter.
+          - Begyndte at bruge AI-værktøjer i mit udviklingsarbejde og startede det, der senere blev til Muninn.
+
+  - org: LINAK A/S
+    years: feb. 2023 – jul. 2024
+    positions:
+      - title: Udviklingsingeniør
+        bullets:
+          - Gennemførte praktik og afgangsprojekt hos LINAK og blev derefter ansat som udviklingsingeniør.
+          - Udviklede build- og testpipelines i Jenkins samt statisk kodeanalyse med PC-lint Plus mod MISRA C.
+          - Udviklede unit tests i GoogleTest og systemtest i Robot Framework til aktuatorfirmware.
+          - Udviklede og fejlrettede firmware til STM32G- og nRF528x-mikrocontrollere direkte på hardwaren.
+
+  - org: Hæren
+    years: jul. 2017 – sep. 2020
+    positions:
+      - title: Sergent og vagtkommandør, Den Kongelige Livgarde
+        bullets:
+          - Havde ledelsesansvar for 8–40 soldater. Kåret til bedste gruppe og månedens soldat.
+          - Underviste mellemledere og officerer på kurser med en beståelsesprocent på 100 %.
+
+projects:
+  - name: Homelab
+    text: Selvhostet infrastruktur på en Raspberry Pi med DNS, overvågning, secrets i OpenBao og private apps via Tailscale, styret som kode med Ansible og Compose, med krypteret backup, gendannelsestest og driftsvejledninger.
+  - name: Muninn
+    link: https://muninn.quest
+    text: En digital kampagnejournal til rollespilsgrupper, hvor AI identificerer personer og opgaver i spillernes noter. Udviklet med Firebase (Auth, Firestore, Cloud Functions).
+
+education:
+  - title: Foundations of Applied AI
+    school: Combient
+    years: "2026"
+    details:
+      - "Machine learning i Databricks: feature engineering samt træning og sammenligning af prædiktionsmodeller i MLflow."
+  - title: Rotary Youth Leadership Awards (RYLA)
+    school: Rotary Danmark
+    years: "2026"
+    details:
+      - Tredages lederseminar for unge med sponsorat fra Sønderborg Rotary Klub.
+  - title: Diplomingeniør i elektronik
+    school: Syddansk Universitet
+    years: 2020–2024
+    details:
+      - Karaktergennemsnit på 9,8. Udvekslingssemester ved University of Calgary.
+      - "Afgangsprojekt hos LINAK: Udviklede et CMake-baseret buildsystem, der erstattede Keil og reducerede buildtiden fra 41 til 23 sekunder. Karakter: 12."
+  - title: Sergentuddannelse
+    school: Hærens Sergentskole
+    years: 2016–2017
+    details: []
+
+skills:
+  - group: Platform og infrastruktur
+    items: [Linux, Docker, Ansible, Bash, systemd, Tailscale, nftables, OpenBao]
+  - group: CI/CD og buildsystemer
+    items: [GitHub Actions, GitLab, Jenkins, TeamCity, JFrog, CMake, Make, Meson, Git]
+  - group: Overvågning
+    items: [Gatus, Uptime Kuma, Beszel]
+  - group: AI-værktøjer
+    items: [OpenCode, LLM-agenter, isolerede agentmiljøer]
+  - group: Data og machine learning
+    items: [Databricks, MLflow, scikit-learn, pandas]
+  - group: Programmering
+    items: [Python, Go, TypeScript, C/C++, PowerShell]
+  - group: Testautomatisering
+    items: [pytest, GoogleTest, Robot Framework]
+  - group: Embedded-udvikling
+    items: [ARM Cortex-M, STM32, nRF52, MISRA C, PC-lint Plus, Keil MDK]
+  - group: Udviklingsmetoder
+    items: [Agile/Scrum, TDD, kodereview, Jira, Confluence]
+
+language_format: "{name} ({level})"
+languages:
+  - { name: Dansk, level: modersmål }
+  - { name: Engelsk, level: flydende }
+  - { name: Svensk, level: læseforståelse }
+  - { name: Tysk, level: begynderniveau }

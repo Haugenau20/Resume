@@ -2,11 +2,18 @@
 // --input summary=…  Build it with `npm run cv` rather than calling typst directly.
 //
 // Inputs: summary (markdown, required), variant (public | tailored), phone (tailored only),
-// content (root-relative path to the content file; default /cv/content.yaml, used by tests).
+// content (root-relative path to the content file; default /cv/content.yaml).
+// The content file may set `language` (default en), `labels` for the section headings and
+// `language_format` for the languages row (default "{level} {name}").
 #import "/cv/vendor/modern-cv/lib.typ": *
 #import "@preview/cmarker:0.1.10"
 
 #let c = yaml(sys.inputs.at("content", default: "/cv/content.yaml"))
+// Section headings: English unless the content file's `labels` says otherwise.
+#let heads = (
+  summary: "Summary", experience: "Experience", projects: "Selected projects",
+  education: "Education", skills: "Skills", languages: "Languages",
+) + c.at("labels", default: (:))
 #let variant = sys.inputs.at("variant", default: "public")
 #if variant not in ("public", "tailored") { panic("variant must be public or tailored, not " + variant) }
 // Markdown, with "<" escaped so text like <team> stays literal instead of vanishing as HTML.
@@ -50,7 +57,7 @@
   colored-headers: true,
   show-footer: false,
   paper-size: "a4",
-  language: "en",
+  language: c.at("language", default: "en"),
   font: ("Source Sans 3",),
   // Room to breathe: the template's 10 mm top/bottom and 15 mm sides are cramped.
   page-margin: (x: 20mm, y: 15mm),
@@ -69,7 +76,7 @@
 
 #metadata(author.values().map(v => if type(v) == array { v.map(x => if type(x) == dictionary { x.text } else { x }).join(", ") } else { v }).join("\n")) <contact>
 
-= Summary
+= #heads.summary
 #block(md(summary)) <summary>
 
 // A bullet is text, or { text, public } when the public CV should say less (e.g.
@@ -88,7 +95,7 @@
   ])
 }
 
-= Experience
+= #heads.experience
 // Every job leads with the employer and its dates; each job title follows in bold, with
 // its own dates only when one employer had several. `heading` overrides the employer
 // line (the career break), and a title already in the heading isn't repeated.
@@ -100,19 +107,22 @@
   text(size: 11pt, weight: "medium", fill: rgb("#A0600A"), title),
   text(size: 9pt, fill: rgb("#5d5d5d"), years),
 ))
+// Each job stays on one page: a bullet cut off from its employer reads as a loose end.
 #block(for job in c.experience {
   let heading = job.at("heading", default: job.org)
-  resume-entry(title: heading, location: job.years)
-  for p in job.positions {
-    if not heading.contains(p.title) {
-      role-line(p.title, if job.positions.len() > 1 { p.at("years", default: "") } else { "" })
+  block(breakable: false, below: 1.1em, {
+    resume-entry(title: heading, location: job.years)
+    for p in job.positions {
+      if not heading.contains(p.title) {
+        role-line(p.title, if job.positions.len() > 1 { p.at("years", default: "") } else { "" })
+      }
+      bullets(p.at("bullets", default: ()))
     }
-    bullets(p.at("bullets", default: ()))
-  }
+  })
 }) <experience>
 
 #if c.at("projects", default: ()).len() > 0 [
-  = Selected projects
+  = #heads.projects
   #item-text[
     #for p in c.projects {
       let url = p.at("link", default: none)
@@ -126,7 +136,7 @@
 // Education comes before skills and stays in one piece: it fills the end of page 1
 // when the summary is short, and moves to page 2 as a whole when it isn't.
 #block(breakable: false, above: section-gap)[
-  = Education
+  = #heads.education
   #for e in c.education [
     #resume-entry(title: e.title, location: "", date: e.years, description: e.school)
     #if e.at("details", default: ()).len() > 0 [
@@ -140,11 +150,13 @@
 
 // The skills table stays in one piece: a row or two alone on the next page looks broken.
 #block(breakable: false, above: section-gap)[
-  = Skills
+  = #heads.skills
   #for g in c.skills [
     #resume-skill-item(g.group, g.items)
   ]
-  #resume-skill-item("Languages", c.languages.map(l => l.level + " " + l.name))
+  // `language_format` puts each language and its level in the order that reads right.
+  #let lang-format = c.at("language_format", default: "{level} {name}")
+  #resume-skill-item(heads.languages, c.languages.map(l => lang-format.replace("{name}", l.name).replace("{level}", l.level)))
 ]
 
 #context {
