@@ -10,6 +10,15 @@ curriculum-vitae = "Curriculum Vitae"
 sincerely = "Sincerely"
 letter-position-pretext = "Job Application for"
 
+[lang.da]
+resume = "CV"
+dear = "Kære"
+cover-letter = "Ansøgning"
+attached = "Vedhæftet"
+curriculum-vitae = "Curriculum Vitae"
+sincerely = "Med venlig hilsen"
+letter-position-pretext = "Ansøgning om stillingen som"
+
 [lang.de]
 resume = "Lebenslauf"
 dear = "Sehr geehrte"

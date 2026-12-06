@@ -87,6 +87,22 @@ test('cv content matches site', () => {
   assert.deepEqual(compareFacts(readSiteFacts(html), readCvFacts(content), content.omit_from_cv ?? []), []);
 });
 
+// The Danish CV isn't checked against the site (titles and employers are translated), but
+// its dates must be the English CV's dates, entry for entry.
+const DA_MONTHS = { jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr', maj: 'May', jun: 'Jun',
+  jul: 'Jul', aug: 'Aug', sep: 'Sep', okt: 'Oct', nov: 'Nov', dec: 'Dec' };
+const fromDanish = years => String(years ?? '')
+  .replace(/\b(jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)\.?(?= \d{4})/g, (_, m) => DA_MONTHS[m])
+  .replace(/\bnu$/, 'Present').replace(/\s*[–-]\s*/g, ' – ');
+const datesOf = (content, conv = s => String(s ?? '').replace(/\s*[–-]\s*/g, ' – ')) => ({
+  jobs: readCvFacts(content).jobs.map(j => ({ years: conv(j.years), positions: j.positions.map(p => conv(p.years)) })),
+  education: readCvFacts(content).education.map(e => conv(e.years)),
+});
+
+test('danish cv has the same dates as the english cv', () => {
+  assert.deepEqual(datesOf(loadContent(repo, 'da'), fromDanish), datesOf(loadContent(repo)));
+});
+
 // ---------- Typst documents ----------
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-test-'));
 const tmp = name => path.join(tmpDir, name);
@@ -330,6 +346,20 @@ test('draft content never touches files/Resume.pdf', async () => {
   assert.ok(fs.readFileSync(resumePath).equals(before));
 });
 
+test('danish cv compiles to 1–2 pages with danish headings', async () => {
+  const inputs = { summary: fs.readFileSync(path.join(repo, 'cv/summary.da.md'), 'utf8'), variant: 'public', content: '/cv/content.da.yaml' };
+  const pages = await pageCount('cv', inputs);
+  assert.ok(pages >= 1 && pages <= 2, `got ${pages} pages`);
+  const headings = await queryText('cv', 'heading', inputs);
+  for (const h of Object.values(loadContent(repo, 'da').labels).filter(h => h !== 'Sprog')) assert.match(headings, new RegExp(h));
+});
+
+test('draft danish content builds a preview, not files/Resume.da.pdf', async () => {
+  const out = await buildPublic(repo, { ...loadContent(repo, 'da'), status: 'draft' });
+  assert.equal(out, path.join(repo, 'cv/.build/Resume.da-draft.pdf'));
+  assert.ok(fs.existsSync(out));
+});
+
 // ---------- the published PDF ----------
 const status = loadContent(repo).status;
 test('files/Resume.pdf is up to date',
@@ -338,4 +368,15 @@ test('files/Resume.pdf is up to date',
     await compile('cv', fresh, { summary, variant: 'public' });
     assert.ok(fs.readFileSync(fresh).equals(fs.readFileSync(path.join(repo, 'files/Resume.pdf'))),
       'files/Resume.pdf is out of date. Run npm run cv');
+  });
+
+const statusDa = loadContent(repo, 'da').status;
+test('files/Resume.da.pdf is up to date',
+  { skip: statusDa !== 'final' && 'Danish CV content is draft' }, async () => {
+    const fresh = tmp('fresh.da.pdf');
+    const summaryDa = fs.readFileSync(path.join(repo, 'cv/summary.da.md'), 'utf8');
+    await compile('cv', fresh, { summary: summaryDa, variant: 'public', content: '/cv/content.da.yaml' });
+    assert.ok(fs.existsSync(path.join(repo, 'files/Resume.da.pdf')) &&
+      fs.readFileSync(fresh).equals(fs.readFileSync(path.join(repo, 'files/Resume.da.pdf'))),
+      'files/Resume.da.pdf is missing or out of date. Run npm run cv -- --da');
   });

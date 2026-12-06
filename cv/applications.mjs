@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { compile } from './typst.mjs';
-import { loadContent } from './facts.mjs';
+import { loadContent, contentFile } from './facts.mjs';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
@@ -139,12 +139,16 @@ export async function buildApplication(config, relPath) {
   return { resume, letter: coverLetter };
 }
 
-// The public CV: files/Resume.pdf once content.yaml says `status: final`, a preview before that.
+// The public CV in a language (content.language, default en): files/Resume.pdf, or
+// files/Resume.<lang>.pdf, once its content file says `status: final`; a preview before that.
+// Its summary is cv/summary.md, or cv/summary.<lang>.md.
 export async function buildPublic(repo, content = loadContent(repo)) {
-  const summary = fs.readFileSync(path.join(repo, 'cv/summary.md'), 'utf8');
+  const lang = content.language ?? 'en';
+  const suffix = lang === 'en' ? '' : `.${lang}`;
+  const summary = fs.readFileSync(path.join(repo, `cv/summary${suffix}.md`), 'utf8');
   const out = content.status === 'final'
-    ? path.join(repo, 'files/Resume.pdf')
-    : path.join(repo, 'cv/.build/Resume-draft.pdf');
-  await compile('cv', out, { summary, variant: 'public' });
+    ? path.join(repo, `files/Resume${suffix}.pdf`)
+    : path.join(repo, `cv/.build/Resume${suffix}-draft.pdf`);
+  await compile('cv', out, { summary, variant: 'public', content: '/' + contentFile(lang) });
   return out;
 }
